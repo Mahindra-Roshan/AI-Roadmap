@@ -1,0 +1,1903 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Architect Roadmap - Gamified Brainrot Simulator V2</title>
+  
+  <!-- Premium Brand Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="style.css">
+  <!-- Canvas Confetti CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+<body>
+  
+  <!-- Loading Screen Overlay -->
+  <div id="loading-screen" class="loading-screen">
+    <div class="loading-content">
+      <div class="loading-spinner">🧠</div>
+      <h2 id="loading-msg">Consulting Ancient Skibidi Wisdom...</h2>
+      <div class="loading-bar"><div class="loading-bar-fill"></div></div>
+    </div>
+  </div>
+
+  <!-- Background Konami Canvas -->
+  <canvas id="konami-canvas" class="konami-canvas"></canvas>
+
+  <!-- ========================================================
+       FULLSCREEN TAKEOVER LAYER
+       ======================================================== -->
+  <div id="brainrot-takeover-layer" class="brainrot-takeover-layer">
+    
+    <!-- Skibidi Invasion -->
+    <div class="takeover-screen" id="takeover-skibidi">
+      <div class="takeover-sticker skibidi-avatar">🚽</div>
+      <h2 class="takeover-text-huge">+25 AURA</h2>
+      <p class="takeover-sub">SKIBIDI APPROVES</p>
+    </div>
+
+    <!-- Sahur Speedrun -->
+    <div class="takeover-screen" id="takeover-sahur">
+      <div class="takeover-sticker sahur-runner">🌅</div>
+      <h2 class="takeover-text-huge">KNOWLEDGE DETECTED</h2>
+      <p class="takeover-sub">+50 AURA</p>
+    </div>
+
+    <!-- Tralalero Disco -->
+    <div class="takeover-screen" id="takeover-tralalero">
+      <div class="tralalero-dance-floor">
+        <span class="disco-laser l1"></span>
+        <span class="disco-laser l2"></span>
+        <span class="disco-star s1">⭐</span>
+        <span class="disco-star s2">✨</span>
+      </div>
+      <div class="takeover-sticker tralalero-avatar">🎩</div>
+      <h2 class="takeover-text-huge">TRALALERO CERTIFIED</h2>
+      <p class="takeover-sub">+50 AURA</p>
+    </div>
+
+    <!-- Crocodilo Airstrike -->
+    <div class="takeover-screen" id="takeover-crocodilo">
+      <div class="croc-plane" id="croc-plane">✈️</div>
+      <div class="bomb-drop-zone" id="bomb-drop-zone"></div>
+      <h2 class="takeover-text-huge">+100 AURA</h2>
+      <p class="takeover-sub">CROCODILO BOMBARDMENT</p>
+    </div>
+
+    <!-- Nuclear Strike Phase Completion -->
+    <div class="takeover-screen" id="takeover-nuclear">
+      <div class="nuclear-red-alert"></div>
+      <div class="nuclear-warning-banner">
+        <span class="warning-title">⚠️ WARNING ⚠️</span>
+        <span class="warning-desc">KNOWLEDGE OVERLOAD DETECTED</span>
+      </div>
+      <div class="nuclear-missile" id="nuclear-missile">🚀</div>
+      <div class="nuclear-flash" id="nuclear-flash"></div>
+      <div class="mushroom-cloud-wrap" id="mushroom-cloud-wrap">
+        <div class="mushroom-cloud">🍄</div>
+        <div class="mushroom-dancer" id="mushroom-dancer">🗿</div>
+      </div>
+      <div class="nuclear-details-box" id="nuclear-details-box">
+        <h2 class="nuke-title">SECTION ELIMINATED</h2>
+        <h3 class="nuke-phase" id="nuke-phase-name">PYTHON MASTERY COMPLETE</h3>
+        <span class="nuke-aura-gain">+1000 AURA</span>
+        <button type="button" id="nuclear-continue-btn" class="takeover-dismiss-btn">Continue Roadmap</button>
+      </div>
+    </div>
+
+    <!-- Uncheck Punishments -->
+    <div class="punish-screen roast-tribunal" id="roast-tribunal" role="dialog" aria-modal="true" aria-labelledby="roast-warning">
+      <div class="roast-red-flash"></div>
+      <div class="roast-glitch-layer"></div>
+      <div class="roast-content">
+        <div class="roast-alert-label" id="roast-alert-label">EMERGENCY ALERT</div>
+        <h2 class="roast-warning" id="roast-warning">TRAITOR DETECTED</h2>
+        <div class="roast-report">
+          <h3 id="roast-report-title">BREAKING NEWS</h3>
+          <p id="roast-report-copy">Local engineer loses battle against a checkbox.</p>
+        </div>
+        <div class="roast-character-row">
+          <div class="roast-character-avatar" id="roast-character-avatar">🚽</div>
+          <div>
+            <strong id="roast-character-name">Skibidi Toilet</strong>
+            <p id="roast-character-quote">Bro learned it and then refunded the knowledge.</p>
+          </div>
+        </div>
+        <div class="roast-stats">
+          <div><span>Aura Damage</span><strong id="roast-aura-loss">-25 AURA</strong></div>
+          <div><span id="roast-stat-label">Motivation</span><strong id="roast-stat-value">404 Not Found</strong></div>
+          <div><span>Combo Verdict</span><strong id="roast-combo">Gentle Mockery</strong></div>
+        </div>
+        <p class="roast-voice-line" id="roast-voice-line">"The checkbox believed in you."</p>
+        <button type="button" id="roast-dismiss-btn" class="takeover-dismiss-btn">Accept Shame</button>
+      </div>
+    </div>
+
+    <div class="punish-screen" id="punish-boo">
+      <div class="punish-avatar">👎</div>
+      <h2 class="punish-text-huge">-25 AURA</h2>
+      <p class="punish-sub">BOOOOOOOOOOO</p>
+    </div>
+
+    <div class="punish-screen" id="punish-skill">
+      <div class="punish-badge">⚠️ WARNING</div>
+      <h2 class="punish-text-huge">SKILL ISSUE DETECTED</h2>
+      <p class="punish-sub">SIGMA RANK REDUCED</p>
+    </div>
+
+    <div class="punish-screen" id="punish-sahur">
+      <div class="punish-avatar">🥺</div>
+      <h2 class="punish-text-huge">TUNG TUNG DISAPPOINTED</h2>
+      <p class="punish-sub">Grayscaling Ohio for 2s...</p>
+    </div>
+
+    <div class="punish-screen" id="punish-regression">
+      <div class="punish-avatar">🚨</div>
+      <h2 class="punish-text-huge">OHIO REGRESSION</h2>
+      <p class="punish-sub">Progress bar sliding backwards!</p>
+    </div>
+
+    <div class="punish-screen" id="punish-traitor">
+      <div class="punish-avatar">👉</div>
+      <h2 class="punish-text-huge">TRAITOR DETECTED</h2>
+      <p class="punish-sub">YOU WERE BETTER YESTERDAY</p>
+    </div>
+
+    <div class="punish-screen" id="punish-bankruptcy">
+      <div class="punish-avatar">💸</div>
+      <h2 class="punish-text-huge" style="color: var(--danger);">-50 AURA</h2>
+      <p class="punish-sub">AURA BANKRUPTCY</p>
+    </div>
+
+    <!-- World Ending final brainrot -->
+    <div class="takeover-screen" id="takeover-final">
+      <div class="final-glitch-layer"></div>
+      <div class="final-rain-zone" id="final-rain-zone"></div>
+      <div class="final-congratulations">
+        <h2 class="final-title-text">THE FINAL BRAINROT</h2>
+        <h3 class="final-sub-text">YOU HAVE BECOME THE AI EMPEROR OF OHIO</h3>
+        <button type="button" id="final-continue-btn" class="takeover-dismiss-btn">Return to Roadmap</button>
+        <span class="final-rank-unlocked">👑 GOD RANK UNLOCKED</span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Level-Up Overlay Screen -->
+  <div id="level-up-modal" class="modal-overlay level-overlay">
+    <div class="level-up-content glass-card">
+      <div class="level-badge">⭐</div>
+      <h2>LEVEL UP!</h2>
+      <div class="level-value-display">LEVEL <span id="level-up-num">25</span></div>
+      <h3 id="level-up-rank">SIGMA ENGINEER ACHIEVED</h3>
+      <p id="level-up-desc">+100 BONUS AURA POINTS</p>
+      <button onclick="closeLevelUp()" class="celebrate-btn">Let's Go!</button>
+    </div>
+  </div>
+
+  <!-- John Pork Call Event Modal -->
+  <div id="john-pork-modal" class="modal-overlay pork-overlay">
+    <div class="modal-content pork-content glass-card">
+      <div class="pork-avatar">🐷</div>
+      <h2>JOHN PORK IS CALLING</h2>
+      <p class="pork-sub">Ohio Boss Incoming Connection...</p>
+      <div class="pork-actions">
+        <button class="pork-btn accept" onclick="answerJohnPork()">ANSWER (+50 Aura)</button>
+        <button class="pork-btn decline" onclick="declineJohnPork()">DECLINE</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ohio Exam Modal -->
+  <div id="quiz-modal" class="modal-overlay quiz-overlay">
+    <div class="modal-content quiz-content glass-card">
+      <button class="close-modal-btn" onclick="closeQuiz()">&times;</button>
+      <div class="quiz-header">
+        <span class="quiz-badge">🔥 OHIO EXAM</span>
+        <h2 id="quiz-question">What does GIL stand for in Python?</h2>
+      </div>
+      <div class="quiz-options" id="quiz-options">
+        <!-- Dynamic options generated via JS -->
+      </div>
+      <div class="quiz-feedback" id="quiz-feedback"></div>
+    </div>
+  </div>
+
+  <!-- App Shell -->
+  <div class="app-container">
+    
+    <!-- Top Glassmorphic Navigation -->
+    <header class="header">
+      <div class="brand">
+        <span class="logo-icon">🚀</span>
+        <div class="logo-text">
+          <h1>AI Architect</h1>
+          <span class="subtitle">Gamified Mastery Roadmap</span>
+        </div>
+      </div>
+      
+      <!-- Aura XP Dashboard Widget -->
+      <div class="global-progress-container">
+        <div class="progress-info">
+          <div class="aura-score-box">
+            <span class="aura-val" id="aura-total">0</span> <span class="aura-lbl">AURA</span>
+          </div>
+          <div class="rank-box">
+            <span class="rank-name" id="aura-rank">NPC</span>
+            <span class="rank-lvl">LVL <span id="aura-level">1</span></span>
+          </div>
+        </div>
+        <div class="progress-bar-wrapper">
+          <div id="global-progress-bar" class="progress-bar-fill"></div>
+        </div>
+        <div class="progress-stats">
+          <span id="global-count">0 / 0 Completed</span>
+          <span id="streak-title" class="streak-badge">🔥 Baby Sigma (<span id="streak-val">1</span>d Streak)</span>
+        </div>
+      </div>
+
+      <!-- Controls -->
+      <div class="header-controls">
+        <button id="theme-toggle" class="theme-toggle-btn" aria-label="Toggle dark/light theme">
+          <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m12.728 0l-.707-.707M6.343 6.343l-.707-.707M12 8a4 4 0 100 8 4 4 0 000-8z" />
+          </svg>
+          <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="layout-body">
+      <!-- Left Sidebar Navigation -->
+      <aside class="sidebar">
+        <div class="sidebar-section-title">Roadmap Ranks</div>
+        <nav class="sidebar-nav" id="sidebar-nav">
+          <!-- Dynamically generated via JS -->
+        </nav>
+        
+        <div class="sidebar-footer">
+          <div class="sidebar-card weekly-schedule-card">
+            <h3>📅 Weekly Dedication</h3>
+            <ul class="schedule-summary">
+              <li><strong>Mon-Fri:</strong> 3 hrs (Theory, Code, Project)</li>
+              <li><strong>Saturday:</strong> 6 hrs (Build, Docs, Notes)</li>
+              <li><strong>Sunday:</strong> 4 hrs (Revision, LC, Papers)</li>
+            </ul>
+            <button class="modal-trigger-btn" onclick="openScheduleModal()">Detailed Schedule</button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main Learning Content -->
+      <main class="main-content" id="main-content">
+        
+        <!-- Welcome banner with resume button -->
+        <div class="welcome-banner" id="resume-banner" style="display: none;">
+          <div class="welcome-text">
+            <h2>Welcome back, Sigma.</h2>
+            <p>Ready to continue your AI Architect journey? Escape Ohio now.</p>
+          </div>
+          <button id="resume-btn" class="resume-btn">Resume learning ➔</button>
+        </div>
+
+        <!-- Priority Gaps Section -->
+        <section class="priority-gaps-section glass-card">
+          <div class="section-title-wrapper">
+            <span class="section-icon">🎯</span>
+            <h2>Priority Focus Areas (Gaps Analysis)</h2>
+          </div>
+          <p class="section-desc">Close these critical gaps to achieve elite AI architect capability. Complete corresponding phases to earn huge Aura multipliers.</p>
+          
+          <div class="priority-grid">
+            <div class="priority-item-card focus-high">
+              <span class="priority-tag">Gap #1</span>
+              <h3>Backend & Production Systems</h3>
+              <p>FastAPI async concurrency, gRPC, streaming, Redis caching, rate limiting, and event-driven architecture (Kafka/Celery).</p>
+            </div>
+            <div class="priority-item-card focus-medium">
+              <span class="priority-tag">Gap #2</span>
+              <h3>Python Core Internals</h3>
+              <p>Memory model, GIL mechanics, event loops, generator yield patterns, decorators, and performance profiling.</p>
+            </div>
+            <div class="priority-item-card focus-medium">
+              <span class="priority-tag">Gap #3</span>
+              <h3>MLOps & Infrastructure</h3>
+              <p>Dockerizing pipelines, Kubernetes orchestration, CI/CD with GitHub Actions, Prometheus/Grafana, and Vertex AI GCP orchestration.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Achievements Panel -->
+        <section class="achievements-section glass-card">
+          <div class="section-title-wrapper">
+            <span class="section-icon">🏆</span>
+            <h2>Sigma Achievements Unlocked</h2>
+          </div>
+          <p class="section-desc">Unlock these titles and unlockable stickers by hitting key learning benchmarks in your curriculum.</p>
+          
+          <div class="achievements-grid">
+            <div class="achievement-card locked" id="ach-first-cell">
+              <div class="ach-icon">🧠</div>
+              <div class="ach-details">
+                <h4>FIRST BRAIN CELL</h4>
+                <p>Complete your very first task checklist item.</p>
+              </div>
+            </div>
+            <div class="achievement-card locked" id="ach-escape-ohio">
+              <div class="ach-icon">🚪</div>
+              <div class="ach-details">
+                <h4>ESCAPED OHIO</h4>
+                <p>Conquer Phase 0 (Computer Science Foundations).</p>
+              </div>
+            </div>
+            <div class="achievement-card locked" id="ach-nuke-student">
+              <div class="ach-icon">💣</div>
+              <div class="ach-details">
+                <h4>NUCLEAR STUDENT</h4>
+                <p>Complete 10 checklist tasks.</p>
+              </div>
+            </div>
+            <div class="achievement-card locked" id="ach-tung-disciple">
+              <div class="ach-icon">🌅</div>
+              <div class="ach-details">
+                <h4>TUNG TUNG DISCIPLE</h4>
+                <p>Maintain a 30-day learning streak.</p>
+              </div>
+            </div>
+            <div class="achievement-card locked" id="ach-skibidi-scientist">
+              <div class="ach-icon">🚽</div>
+              <div class="ach-details">
+                <h4>SKIBIDI SCIENTIST</h4>
+                <p>Conquer Phase 2 (Machine Learning Foundations).</p>
+              </div>
+            </div>
+            <div class="achievement-card locked" id="ach-rag-goblin">
+              <div class="ach-icon">👺</div>
+              <div class="ach-details">
+                <h4>RAG GOBLIN</h4>
+                <p>Conquer Phase 7 (RAG Engineering).</p>
+              </div>
+            </div>
+            <div class="achievement-card locked" id="ach-ai-emperor">
+              <div class="ach-icon">👑</div>
+              <div class="ach-details">
+                <h4>AI EMPEROR</h4>
+                <p>Conquer the entire roadmap. God status achieved.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Phase Cards Container -->
+        <div class="phases-container" id="phases-container">
+          
+          <!-- Phase 0 -->
+          <section id="phase-0" class="phase-card glass-card" data-phase-index="0">
+            <div class="phase-header">
+              <div class="phase-info">
+                <span class="phase-number">Phase 0</span>
+                <h2>Computer Science Foundations</h2>
+                <span class="phase-duration">🕒 1 Month</span>
+              </div>
+              <div class="phase-metric">
+                <div class="metric-circle" data-percent="0">
+                  <span class="percentage-text">0%</span>
+                </div>
+              </div>
+            </div>
+            <p class="phase-desc">Build strong algorithmic thinking and data structure mechanics to design optimized distributed ML pipelines and core architecture systems.</p>
+            
+            <div class="curriculum-groups">
+              <div class="group-column">
+                <h3>Theory</h3>
+                <div class="task-list">
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="0" data-id="p0_t_time" data-difficulty="easy">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">Time Complexity Analysis (Big-O)</span>
+                    <span class="diff-badge easy">Easy</span>
+                  </label>
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="0" data-id="p0_t_space" data-difficulty="easy">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">Space Complexity Analysis</span>
+                    <span class="diff-badge easy">Easy</span>
+                  </label>
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="0" data-id="p0_t_arrays" data-difficulty="easy">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">Arrays & Multi-dimensional Arrays</span>
+                    <span class="diff-badge easy">Easy</span>
+                  </label>
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="0" data-id="p0_t_lists" data-difficulty="easy">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">Linked Lists (Single, Double, Circular)</span>
+                    <span class="diff-badge easy">Easy</span>
+                  </label>
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="0" data-id="p0_t_stacks" data-difficulty="easy">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">Stacks & Queues (Double-Ended, Priority)</span>
+                    <span class="diff-badge easy">Easy</span>
+                  </label>
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="0" data-id="p0_t_hashes" data-difficulty="easy">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">Hash Tables & Collision Resolution</span>
+                    <span class="diff-badge easy">Easy</span>
+                  </label>
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="0" data-id="p0_t_trees" data-difficulty="easy">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">Trees (BST, AVL, Segment, Trie)</span>
+                    <span class="diff-badge easy">Easy</span>
+                  </label>
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="0" data-id="p0_t_graphs" data-difficulty="easy">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">Graphs (Representations, BFS, DFS)</span>
+                    <span class="diff-badge easy">Easy</span>
+                  </label>
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="0" data-id="p0_t_heaps" data-difficulty="easy">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">Heaps & Heap Sort</span>
+                    <span class="diff-badge easy">Easy</span>
+                  </label>
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="0" data-id="p0_t_recursion" data-difficulty="easy">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">Recursion & Backtracking</span>
+                    <span class="diff-badge easy">Easy</span>
+                  </label>
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="0" data-id="p0_t_dp" data-difficulty="easy">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">Dynamic Programming (Memoization, Tabulation)</span>
+                    <span class="diff-badge easy">Easy</span>
+                  </label>
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="0" data-id="p0_t_greedy" data-difficulty="easy">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">Greedy Algorithms</span>
+                    <span class="diff-badge easy">Easy</span>
+                  </label>
+                </div>
+              </div>
+              <div class="group-column">
+                <h3>Practical Mastery</h3>
+                <div class="task-list">
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="0" data-id="p0_p_leetcode" data-difficulty="hard">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">Solve 250 Leetcode Problems (50 Easy, 150 Medium, 50 Hard)</span>
+                    <span class="diff-badge hard">Hard</span>
+                  </label>
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="0" data-id="p0_p_bigo" data-difficulty="hard">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">Perform Rigorous Big-O analysis on all custom algorithms</span>
+                    <span class="diff-badge hard">Hard</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Phase 1 -->
+          <section id="phase-1" class="phase-card glass-card" data-phase-index="1">
+            <div class="phase-header">
+              <div class="phase-info">
+                <span class="phase-number">Phase 1</span>
+                <h2>Python Mastery</h2>
+                <span class="phase-duration">🕒 1 Month</span>
+                <span class="tag-focus-highlight">🔥 High Gap Priority</span>
+              </div>
+              <div class="phase-metric">
+                <div class="metric-circle" data-percent="0">
+                  <span class="percentage-text">0%</span>
+                </div>
+              </div>
+            </div>
+            <p class="phase-desc">Deep-dive into Python internals, memory lifecycle management, asynchronous design, and concurrency paradigms that power high-performance serving frameworks.</p>
+            
+            <div class="curriculum-groups">
+              <div class="group-column">
+                <h3>Core Internals</h3>
+                <div class="task-list">
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="1" data-id="p1_c_memory" data-difficulty="easy">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">Python Memory Model & Garbage Collection</span>
+                    <span class="diff-badge easy">Easy</span>
+                  </label>
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="1" data-id="p1_c_mutable" data-difficulty="easy">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">Mutable vs Immutable references & side-effects</span>
+                    <span class="diff-badge easy">Easy</span>
+                  </label>
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="1" data-id="p1_c_scope" data-difficulty="easy">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">Namespaces, Scope (LEGB) & Closures</span>
+                    <span class="diff-badge easy">Easy</span>
+                  </label>
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="1" data-id="p1_c_decorators" data-difficulty="easy">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">Advanced Decorators (Parameterized & Class-based)</span>
+                    <span class="diff-badge easy">Easy</span>
+                  </label>
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="1" data-id="p1_c_context" data-difficulty="easy">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">Context Managers & custom contextlib scopes</span>
+                    <span class="diff-badge easy">Easy</span>
+                  </label>
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="1" data-id="p1_c_iterators" data-difficulty="easy">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">Iterators protocol (`__iter__`, `__next__`)</span>
+                    <span class="diff-badge easy">Easy</span>
+                  </label>
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="1" data-id="p1_c_generators" data-difficulty="easy">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">Generators & yield delegation (`yield from`)</span>
+                    <span class="diff-badge easy">Easy</span>
+                  </label>
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="1" data-id="p1_c_coroutines" data-difficulty="easy">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">Coroutines basics, generators as coroutines</span>
+                    <span class="diff-badge easy">Easy</span>
+                  </label>
+                </div>
+              </div>
+              
+              <div class="group-column">
+                <h3>Advanced Python</h3>
+                <div class="task-list">
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="1" data-id="p1_a_asyncio" data-difficulty="medium">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">AsyncIO: Coroutines, Tasks & Futures</span>
+                    <span class="diff-badge medium">Medium</span>
+                  </label>
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="1" data-id="p1_a_loop" data-difficulty="medium">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">AsyncIO Event Loop implementation & customization</span>
+                    <span class="diff-badge medium">Medium</span>
+                  </label>
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="1" data-id="p1_a_threading" data-difficulty="medium">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">Threading, Race Conditions & Locks</span>
+                    <span class="diff-badge medium">Medium</span>
+                  </label>
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="1" data-id="p1_a_multiprocessing" data-difficulty="medium">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">Multiprocessing: IPC & Process Pools</span>
+                    <span class="diff-badge medium">Medium</span>
+                  </label>
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="1" data-id="p1_a_gil" data-difficulty="medium">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">Global Interpreter Lock (GIL) internals & subinterpreters</span>
+                    <span class="diff-badge medium">Medium</span>
+                  </label>
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="1" data-id="p1_a_types" data-difficulty="medium">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">Type Hints, static analysis (Mypy)</span>
+                    <span class="diff-badge medium">Medium</span>
+                  </label>
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="1" data-id="p1_a_dataclasses" data-difficulty="medium">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">Dataclasses & Pydantic models/validation</span>
+                    <span class="diff-badge medium">Medium</span>
+                  </label>
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="1" data-id="p1_a_profiling" data-difficulty="medium">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">Profiling & Optimization (cProfile, line_profiler)</span>
+                    <span class="diff-badge medium">Medium</span>
+                  </label>
+                </div>
+                
+                <h3 class="subsection-divider">Practical projects</h3>
+                <div class="task-list">
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="1" data-id="p1_p_scraper" data-difficulty="hard">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">Build Async Web Scraper (concurrent fetches, rate limiting)</span>
+                    <span class="diff-badge hard">Hard</span>
+                  </label>
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="1" data-id="p1_p_streaming" data-difficulty="hard">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">Build Streaming API for large log files (yield & chunks)</span>
+                    <span class="diff-badge hard">Hard</span>
+                  </label>
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="1" data-id="p1_p_queue" data-difficulty="hard">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">Build custom in-memory task queue utilizing coroutines</span>
+                    <span class="diff-badge hard">Hard</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Phase 2 -->
+          <section id="phase-2" class="phase-card glass-card" data-phase-index="2">
+            <div class="phase-header">
+              <div class="phase-info">
+                <span class="phase-number">Phase 2</span>
+                <h2>Machine Learning Foundations</h2>
+                <span class="phase-duration">🕒 2 Months</span>
+              </div>
+              <div class="phase-metric">
+                <div class="metric-circle" data-percent="0">
+                  <span class="percentage-text">0%</span>
+                </div>
+              </div>
+            </div>
+            <p class="phase-desc">Revisit ML foundations from first principles. Code structures, pipeline design, hyperparameter optimization, and dimensionality transformations.</p>
+            
+            <div class="curriculum-groups">
+              <div class="group-column">
+                <h3>Supervised Learning</h3>
+                <div class="task-list">
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="2" data-id="p2_s_linreg" data-difficulty="easy">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">Linear & Polynomial Regression</span>
+                    <span class="diff-badge easy">Easy</span>
+                  </label>
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="2" data-id="p2_s_regularization" data-difficulty="easy">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">Ridge, Lasso & ElasticNet Regularization</span>
+                    <span class="diff-badge easy">Easy</span>
+                  </label>
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="2" data-id="p2_s_logreg" data-difficulty="easy">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">Logistic Regression (Binary & Multi-class)</span>
+                    <span class="diff-badge easy">Easy</span>
+                  </label>
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="2" data-id="p2_s_knn" data-difficulty="easy">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">k-Nearest Neighbors (k-NN)</span>
+                    <span class="diff-badge easy">Easy</span>
+                  </label>
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="2" data-id="p2_s_bayes" data-difficulty="easy">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">Naive Bayes Classifiers</span>
+                    <span class="diff-badge easy">Easy</span>
+                  </label>
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="2" data-id="p2_s_trees" data-difficulty="easy">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">Decision Trees & Random Forest Ensemble</span>
+                    <span class="diff-badge easy">Easy</span>
+                  </label>
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="2" data-id="p2_s_boosting" data-difficulty="easy">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">Gradient Boosting & XGBoost architectures</span>
+                    <span class="diff-badge easy">Easy</span>
+                  </label>
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="2" data-id="p2_s_lightgbm" data-difficulty="easy">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">LightGBM & CatBoost optimisations</span>
+                    <span class="diff-badge easy">Easy</span>
+                  </label>
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="2" data-id="p2_s_svm" data-difficulty="easy">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">Support Vector Machines (SVM) & Kernel tricks</span>
+                    <span class="diff-badge easy">Easy</span>
+                  </label>
+                </div>
+                
+                <h3>Unsupervised & Dimensionality</h3>
+                <div class="task-list">
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="2" data-id="p2_u_kmeans" data-difficulty="easy">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">K-Means & Hierarchical Clustering</span>
+                    <span class="diff-badge easy">Easy</span>
+                  </label>
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="2" data-id="p2_u_dbscan" data-difficulty="easy">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">DBSCAN & Gaussian Mixture Models (GMM)</span>
+                    <span class="diff-badge easy">Easy</span>
+                  </label>
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="2" data-id="p2_d_pca" data-difficulty="easy">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">PCA (Principal Component Analysis)</span>
+                    <span class="diff-badge easy">Easy</span>
+                  </label>
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="2" data-id="p2_d_svd" data-difficulty="easy">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">Singular Value Decomposition (SVD)</span>
+                    <span class="diff-badge easy">Easy</span>
+                  </label>
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="2" data-id="p2_d_tsne" data-difficulty="easy">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">t-SNE & UMAP algorithms</span>
+                    <span class="diff-badge easy">Easy</span>
+                  </label>
+                </div>
+              </div>
+              
+              <div class="group-column">
+                <h3>Evaluation & Scikit-Learn</h3>
+                <div class="task-list">
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="2" data-id="p2_e_metrics" data-difficulty="medium">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">Accuracy, Precision, Recall & F1-Score metrics</span>
+                    <span class="diff-badge medium">Medium</span>
+                  </label>
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="2" data-id="p2_e_roc" data-difficulty="medium">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">ROC Curve and Area Under Curve (ROC-AUC)</span>
+                    <span class="diff-badge medium">Medium</span>
+                  </label>
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="2" data-id="p2_e_regression" data-difficulty="medium">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">MSE, RMSE, MAE, R² metrics</span>
+                    <span class="diff-badge medium">Medium</span>
+                  </label>
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="2" data-id="p2_e_bias" data-difficulty="medium">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">Bias vs Variance trade-off mathematical evaluation</span>
+                    <span class="diff-badge medium">Medium</span>
+                  </label>
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="2" data-id="p2_e_overfit" data-difficulty="medium">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">Mitigating Overfitting & Underfitting</span>
+                    <span class="diff-badge medium">Medium</span>
+                  </label>
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="2" data-id="p2_l_pipelines" data-difficulty="medium">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">Scikit-Learn Pipelines architecture</span>
+                    <span class="diff-badge medium">Medium</span>
+                  </label>
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="2" data-id="p2_l_transformers" data-difficulty="medium">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">Writing Custom Transformers (`BaseEstimator`, `TransformerMixin`)</span>
+                    <span class="diff-badge medium">Medium</span>
+                  </label>
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="2" data-id="p2_l_search" data-difficulty="medium">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">GridSearchCV & RandomizedSearchCV optimization</span>
+                    <span class="diff-badge medium">Medium</span>
+                  </label>
+                </div>
+
+                <h3 class="subsection-divider">Practical Projects</h3>
+                <div class="task-list">
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="2" data-id="p2_p_house" data-difficulty="hard">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">House Price Prediction (Advanced regression pipelines)</span>
+                    <span class="diff-badge hard">Hard</span>
+                  </label>
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="2" data-id="p2_p_credit" data-difficulty="hard">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">Credit Risk Prediction (Handling class imbalance, ROC optimization)</span>
+                    <span class="diff-badge hard">Hard</span>
+                  </label>
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="2" data-id="p2_p_customer" data-difficulty="hard">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">Customer Segmentation (K-Means, DBSCAN + UMAP visualization)</span>
+                    <span class="diff-badge hard">Hard</span>
+                  </label>
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="2" data-id="p2_p_churn" data-difficulty="hard">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">Churn Prediction (XGBoost pipeline, deployment ready)</span>
+                    <span class="diff-badge hard">Hard</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Phase 3 -->
+          <section id="phase-3" class="phase-card glass-card" data-phase-index="3">
+            <div class="phase-header">
+              <div class="phase-info">
+                <span class="phase-number">Phase 3</span>
+                <h2>Mathematics for AI</h2>
+                <span class="phase-duration">🕒 2 Months</span>
+              </div>
+              <div class="phase-metric">
+                <div class="metric-circle" data-percent="0">
+                  <span class="percentage-text">0%</span>
+                </div>
+              </div>
+            </div>
+            <p class="phase-desc">Deeply understand the underlying math structures that support loss functions, backpropagation, and vector representations.</p>
+            
+            <div class="curriculum-groups">
+              <div class="group-column">
+                <h3>Linear Algebra & Probability</h3>
+                <div class="task-list">
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="3" data-id="p3_la_vectors" data-difficulty="easy">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">Vector Spaces, Dot products, and Projections</span>
+                    <span class="diff-badge easy">Easy</span>
+                  </label>
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="3" data-id="p3_la_matrices" data-difficulty="easy">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">Matrices, Linear Transformations, and Determinants</span>
+                    <span class="diff-badge easy">Easy</span>
+                  </label>
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="3" data-id="p3_la_eigen" data-difficulty="easy">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">Eigenvalues & Eigenvectors calculation & meaning</span>
+                    <span class="diff-badge easy">Easy</span>
+                  </label>
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="3" data-id="p3_la_svd" data-difficulty="easy">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">Singular Value Decomposition (SVD) derivation</span>
+                    <span class="diff-badge easy">Easy</span>
+                  </label>
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="3" data-id="p3_pr_cond" data-difficulty="easy">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">Conditional Probability & Independence</span>
+                    <span class="diff-badge easy">Easy</span>
+                  </label>
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="3" data-id="p3_pr_bayes" data-difficulty="easy">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">Bayes Rule derivation: <code class="math-inline">P(A|B) = \frac{P(B|A)P(A)}{P(B)}</code></span>
+                    <span class="diff-badge easy">Easy</span>
+                  </label>
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="3" data-id="p3_pr_gaussian" data-difficulty="easy">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">Gaussian (Normal) Distribution & Central Limit Theorem</span>
+                    <span class="diff-badge easy">Easy</span>
+                  </label>
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="3" data-id="p3_pr_mle" data-difficulty="easy">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">Likelihood functions & Maximum Likelihood Estimation (MLE)</span>
+                    <span class="diff-badge easy">Easy</span>
+                  </label>
+                </div>
+              </div>
+              
+              <div class="group-column">
+                <h3>Statistics & Optimization</h3>
+                <div class="task-list">
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="3" data-id="p3_st_hypothesis" data-difficulty="medium">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">Hypothesis Testing (p-values, t-tests, chi-square)</span>
+                    <span class="diff-badge medium">Medium</span>
+                  </label>
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="3" data-id="p3_st_intervals" data-difficulty="medium">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">Confidence Intervals estimation</span>
+                    <span class="diff-badge medium">Medium</span>
+                  </label>
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="3" data-id="p3_st_sampling" data-difficulty="medium">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">Sampling methods & Bias reduction</span>
+                    <span class="diff-badge medium">Medium</span>
+                  </label>
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="3" data-id="p3_op_gd" data-difficulty="medium">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">Gradient Descent (Calculus, Jacobians, Hessians)</span>
+                    <span class="diff-badge medium">Medium</span>
+                  </label>
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="3" data-id="p3_op_sgd" data-difficulty="medium">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">Stochastic Gradient Descent (SGD) & Mini-batch optimizations</span>
+                    <span class="diff-badge medium">Medium</span>
+                  </label>
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="3" data-id="p3_op_adam" data-difficulty="medium">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">Adam (Adaptive Moment Estimation) optimizer internals</span>
+                    <span class="diff-badge medium">Medium</span>
+                  </label>
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="3" data-id="p3_op_momentum" data-difficulty="medium">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">Momentum & Nesterov Accelerated Gradient details</span>
+                    <span class="diff-badge medium">Medium</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Phase 4 -->
+          <section id="phase-4" class="phase-card glass-card" data-phase-index="4">
+            <div class="phase-header">
+              <div class="phase-info">
+                <span class="phase-number">Phase 4</span>
+                <h2>Deep Learning</h2>
+                <span class="phase-duration">🕒 2 Months</span>
+              </div>
+              <div class="phase-metric">
+                <div class="metric-circle" data-percent="0">
+                  <span class="percentage-text">0%</span>
+                </div>
+              </div>
+            </div>
+            <p class="phase-desc">Understand activation functions, forward/backward passes, convolutional networks, recurrent cells, autoencoders, and adversarial training.</p>
+            
+            <div class="curriculum-groups">
+              <div class="group-column">
+                <h3>Neural Basics & Architectures</h3>
+                <div class="task-list">
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="4" data-id="p4_b_perceptron" data-difficulty="easy">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">Perceptron, Multi-Layer Perceptrons (MLP)</span>
+                    <span class="diff-badge easy">Easy</span>
+                  </label>
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="4" data-id="p4_b_activation" data-difficulty="easy">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">Activation Functions (ReLU, GELU, Sigmoid, Tanh)</span>
+                    <span class="diff-badge easy">Easy</span>
+                  </label>
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="4" data-id="p4_b_backprop" data-difficulty="easy">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">Backpropagation (Chain Rule, computation graphs)</span>
+                    <span class="diff-badge easy">Easy</span>
+                  </label>
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="4" data-id="p4_a_cnn" data-difficulty="medium">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">Convolutional Neural Networks (CNNs, Pooling, Convolutions)</span>
+                    <span class="diff-badge medium">Medium</span>
+                  </label>
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="4" data-id="p4_a_rnn" data-difficulty="medium">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">Recurrent Neural Networks (RNN) sequence structures</span>
+                    <span class="diff-badge medium">Medium</span>
+                  </label>
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="4" data-id="p4_a_lstm" data-difficulty="medium">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">LSTM & GRU (Gated Recurrent Cells, Vanishing Gradient solution)</span>
+                    <span class="diff-badge medium">Medium</span>
+                  </label>
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="4" data-id="p4_a_autoencoder" data-difficulty="medium">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">Autoencoders (Latent representations, anomaly detection)</span>
+                    <span class="diff-badge medium">Medium</span>
+                  </label>
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="4" data-id="p4_a_gan" data-difficulty="medium">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">Generative Adversarial Networks (GAN) (Generator vs Discriminator)</span>
+                    <span class="diff-badge medium">Medium</span>
+                  </label>
+                </div>
+              </div>
+              
+              <div class="group-column">
+                <h3>Frameworks & Projects</h3>
+                <div class="task-list">
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="4" data-id="p4_f_pytorch" data-difficulty="hard">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">PyTorch: Tensors, autograd, custom modules, datasets</span>
+                    <span class="diff-badge hard">Hard</span>
+                  </label>
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="4" data-id="p4_f_tensorflow" data-difficulty="hard">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">TensorFlow / Keras API comparison</span>
+                    <span class="diff-badge hard">Hard</span>
+                  </label>
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="4" data-id="p4_p_image" data-difficulty="hard">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">Image Classifier (CNN in PyTorch with transfer learning)</span>
+                    <span class="diff-badge hard">Hard</span>
+                  </label>
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="4" data-id="p4_p_text" data-difficulty="hard">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">Text Classifier (LSTM or simple Embeddings in PyTorch)</span>
+                    <span class="diff-badge hard">Hard</span>
+                  </label>
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="4" data-id="p4_p_gan" data-difficulty="hard">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">GAN Project (Generate synthetic digits or images)</span>
+                    <span class="diff-badge hard">Hard</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Phase 5 -->
+          <section id="phase-5" class="phase-card glass-card" data-phase-index="5">
+            <div class="phase-header">
+              <div class="phase-info">
+                <span class="phase-number">Phase 5</span>
+                <h2>NLP & Transformers</h2>
+                <span class="phase-duration">🕒 2 Months</span>
+              </div>
+              <div class="phase-metric">
+                <div class="metric-circle" data-percent="0">
+                  <span class="percentage-text">0%</span>
+                </div>
+              </div>
+            </div>
+            <p class="phase-desc">Understand text preprocessing, embedding models, self-attention, encoder-decoder models, BERT/GPT architectures, and Parameter-Efficient Fine-Tuning (PEFT).</p>
+            
+            <div class="curriculum-groups">
+              <div class="group-column">
+                <h3>NLP & Embeddings</h3>
+                <div class="task-list">
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="5" data-id="p5_n_tokenization" data-difficulty="easy">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">Tokenization, Stopwords, Stemming & Lemmatization</span>
+                    <span class="diff-badge easy">Easy</span>
+                  </label>
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="5" data-id="p5_n_tfidf" data-difficulty="easy">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">TF-IDF Vectorization formulas</span>
+                    <span class="diff-badge easy">Easy</span>
+                  </label>
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="5" data-id="p5_e_word2vec" data-difficulty="easy">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">Word2Vec (CBOW vs Skip-Gram)</span>
+                    <span class="diff-badge easy">Easy</span>
+                  </label>
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="5" data-id="p5_e_glove" data-difficulty="easy">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">GloVe & FastText (sub-word embeddings)</span>
+                    <span class="diff-badge easy">Easy</span>
+                  </label>
+                </div>
+                
+                <h3>Transformers</h3>
+                <div class="task-list">
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="5" data-id="p5_t_attention" data-difficulty="medium">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">Self-Attention & Scaled Dot-Product mathematical formulation</span>
+                    <span class="diff-badge medium">Medium</span>
+                  </label>
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="5" data-id="p5_t_multihead" data-difficulty="medium">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">Multi-head Attention mechanisms</span>
+                    <span class="diff-badge medium">Medium</span>
+                  </label>
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="5" data-id="p5_t_encoder" data-difficulty="medium">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">Encoder & Decoder architectures (Transformer block)</span>
+                    <span class="diff-badge medium">Medium</span>
+                  </label>
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="5" data-id="p5_t_bert" data-difficulty="medium">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">BERT (Masked Language Modeling, Bidirectional encoder)</span>
+                    <span class="diff-badge medium">Medium</span>
+                  </label>
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="5" data-id="p5_t_gpt" data-difficulty="medium">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">GPT (Autoregressive, Causal decoder)</span>
+                    <span class="diff-badge medium">Medium</span>
+                  </label>
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="5" data-id="p5_t_t5" data-difficulty="medium">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">T5 (Text-to-text transfer transformer)</span>
+                    <span class="diff-badge medium">Medium</span>
+                  </label>
+                </div>
+              </div>
+              
+              <div class="group-column">
+                <h3>Fine-Tuning & Projects</h3>
+                <div class="task-list">
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="5" data-id="p5_p_bert" data-difficulty="hard">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">Fine-tune BERT for Named Entity Recognition or Classification</span>
+                    <span class="diff-badge hard">Hard</span>
+                  </label>
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="5" data-id="p5_p_llama" data-difficulty="hard">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">Fine-tune Llama (or equivalent SLM) on custom domain text</span>
+                    <span class="diff-badge hard">Hard</span>
+                  </label>
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="5" data-id="p5_f_peft" data-difficulty="hard">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">PEFT (Parameter-Efficient Fine-Tuning) concepts</span>
+                    <span class="diff-badge hard">Hard</span>
+                  </label>
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="5" data-id="p5_f_lora" data-difficulty="hard">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">LoRA (Low-Rank Adaptation) math & code parameters</span>
+                    <span class="diff-badge hard">Hard</span>
+                  </label>
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="5" data-id="p5_f_qlora" data-difficulty="hard">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">QLoRA (Quantized LoRA, double quantization + 4-bit)</span>
+                    <span class="diff-badge hard">Hard</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Phase 6 -->
+          <section id="phase-6" class="phase-card glass-card priority-phase" data-phase-index="6">
+            <div class="phase-header">
+              <div class="phase-info">
+                <span class="phase-number">Phase 6</span>
+                <h2>Backend Engineering</h2>
+                <span class="phase-duration">🕒 2 Months</span>
+                <span class="tag-focus-highlight">🔥 Top Focus Gap Area</span>
+              </div>
+              <div class="phase-metric">
+                <div class="metric-circle" data-percent="0">
+                  <span class="percentage-text">0%</span>
+                </div>
+              </div>
+            </div>
+            <p class="phase-desc text-highlight">This is where most AI engineers are weak. Master async protocols, database indexes, FastAPI dependency structures, and distributed message queues.</p>
+            
+            <div class="curriculum-groups">
+              <div class="group-column">
+                <h3>Networking & Databases</h3>
+                <div class="task-list">
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="6" data-id="p6_n_http" data-difficulty="easy">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">HTTP/HTTPS protocol (headers, verbs, status codes)</span>
+                    <span class="diff-badge easy">Easy</span>
+                  </label>
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="6" data-id="p6_n_rest" data-difficulty="easy">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">RESTful API Design best practices</span>
+                    <span class="diff-badge easy">Easy</span>
+                  </label>
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="6" data-id="p6_n_grpc" data-difficulty="easy">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">gRPC & Protobuf protocol buffers (Streaming, HTTP/2)</span>
+                    <span class="diff-badge easy">Easy</span>
+                  </label>
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="6" data-id="p6_n_websockets" data-difficulty="easy">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">WebSockets protocol (Full-duplex real-time channels)</span>
+                    <span class="diff-badge easy">Easy</span>
+                  </label>
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="6" data-id="p6_d_indexing" data-difficulty="easy">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">SQL Indexing (B-Trees, Hash indexes, composite)</span>
+                    <span class="diff-badge easy">Easy</span>
+                  </label>
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="6" data-id="p6_d_optimize" data-difficulty="easy">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">Query Optimization & Execution Plan analysis (EXPLAIN)</span>
+                    <span class="diff-badge easy">Easy</span>
+                  </label>
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="6" data-id="p6_d_transactions" data-difficulty="easy">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">SQL Transactions & ACID isolation levels</span>
+                    <span class="diff-badge easy">Easy</span>
+                  </label>
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="6" data-id="p6_d_redis" data-difficulty="easy">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">Redis (In-memory datatypes, pub/sub, cache eviction)</span>
+                    <span class="diff-badge easy">Easy</span>
+                  </label>
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="6" data-id="p6_d_mongo" data-difficulty="easy">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">MongoDB (Document models, aggregation, sharding)</span>
+                    <span class="diff-badge easy">Easy</span>
+                  </label>
+                </div>
+              </div>
+              
+              <div class="group-column">
+                <h3>FastAPI & Production Systems</h3>
+                <div class="task-list">
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="6" data-id="p6_f_di" data-difficulty="medium">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">FastAPI Dependency Injection (`Depends`)</span>
+                    <span class="diff-badge medium">Medium</span>
+                  </label>
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="6" data-id="p6_f_middleware" data-difficulty="medium">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">Custom Middleware (CORS, timing, logging, tracing)</span>
+                    <span class="diff-badge medium">Medium</span>
+                  </label>
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="6" data-id="p6_f_auth" data-difficulty="medium">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">OAuth2, JWT Authentication & API keys protection</span>
+                    <span class="diff-badge medium">Medium</span>
+                  </label>
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="6" data-id="p6_f_async" data-difficulty="medium">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">Async Endpoints vs normal endpoints threading model</span>
+                    <span class="diff-badge medium">Medium</span>
+                  </label>
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="6" data-id="p6_f_streaming" data-difficulty="medium">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">Streaming Responses (handling LLM token streaming)</span>
+                    <span class="diff-badge medium">Medium</span>
+                  </label>
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="6" data-id="p6_p_caching" data-difficulty="medium">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">Caching Strategies & Stale-While-Revalidate pattern</span>
+                    <span class="diff-badge medium">Medium</span>
+                  </label>
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="6" data-id="p6_p_ratelimit" data-difficulty="medium">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">Rate Limiting (Token Bucket, Leaky Bucket with Redis)</span>
+                    <span class="diff-badge medium">Medium</span>
+                  </label>
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="6" data-id="p6_p_mq" data-difficulty="medium">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">Message Queues & Event Streaming theory</span>
+                    <span class="diff-badge medium">Medium</span>
+                  </label>
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="6" data-id="p6_p_celery" data-difficulty="medium">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">Celery & RabbitMQ setup for offline task processing</span>
+                    <span class="diff-badge medium">Medium</span>
+                  </label>
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="6" data-id="p6_p_kafka" data-difficulty="medium">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">Kafka topics, partitions, and consumer groups</span>
+                    <span class="diff-badge medium">Medium</span>
+                  </label>
+                </div>
+                
+                <h3 class="subsection-divider">Practical Projects</h3>
+                <div class="task-list">
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="6" data-id="p6_pr_fastapi" data-difficulty="hard">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">Production FastAPI Service (structured config, logging, telemetry)</span>
+                    <span class="diff-badge hard">Hard</span>
+                  </label>
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="6" data-id="p6_pr_jwt" data-difficulty="hard">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">Secure JWT Auth integration with rotation & permissions</span>
+                    <span class="diff-badge hard">Hard</span>
+                  </label>
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="6" data-id="p6_pr_redis" data-difficulty="hard">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">Redis Cache wrapper for heavy ML inference endpoints</span>
+                    <span class="diff-badge hard">Hard</span>
+                  </label>
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="6" data-id="p6_pr_kafka" data-difficulty="hard">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">Kafka Event Pipeline (producer sending stream data, async consumer processing)</span>
+                    <span class="diff-badge hard">Hard</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Phase 7 -->
+          <section id="phase-7" class="phase-card glass-card" data-phase-index="7">
+            <div class="phase-header">
+              <div class="phase-info">
+                <span class="phase-number">Phase 7</span>
+                <h2>RAG Engineering</h2>
+                <span class="phase-duration">🕒 2 Months</span>
+              </div>
+              <div class="phase-metric">
+                <div class="metric-circle" data-percent="0">
+                  <span class="percentage-text">0%</span>
+                </div>
+              </div>
+            </div>
+            <p class="phase-desc">Move beyond basic vector retrieval. Master advanced chunking, hybrid search, cross-encoders, query rewriting, and agentic/graph retrieval techniques.</p>
+            
+            <div class="curriculum-groups">
+              <div class="group-column">
+                <h3>Vector Search & DBs</h3>
+                <div class="task-list">
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="7" data-id="p7_v_embeddings" data-difficulty="easy">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">Dense Embeddings (Dimensionality, embedding models)</span>
+                    <span class="diff-badge easy">Easy</span>
+                  </label>
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="7" data-id="p7_v_metrics" data-difficulty="easy">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">Cosine Similarity vs Dot Product vs Euclidean Distance</span>
+                    <span class="diff-badge easy">Easy</span>
+                  </label>
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="7" data-id="p7_d_faiss" data-difficulty="easy">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">FAISS Indexing (Flat, IVF, HNSW algorithms)</span>
+                    <span class="diff-badge easy">Easy</span>
+                  </label>
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="7" data-id="p7_d_chroma" data-difficulty="easy">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">Chroma DB & local embedded integration</span>
+                    <span class="diff-badge easy">Easy</span>
+                  </label>
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="7" data-id="p7_d_qdrant" data-difficulty="easy">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">Qdrant & Weaviate (filtering payloads, scalar quantization)</span>
+                    <span class="diff-badge easy">Easy</span>
+                  </label>
+                </div>
+                
+                <h3>Advanced Retrieval</h3>
+                <div class="task-list">
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="7" data-id="p7_r_dense" data-difficulty="medium">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">Dense Retrieval vs Sparse Retrieval (Lexical index)</span>
+                    <span class="diff-badge medium">Medium</span>
+                  </label>
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="7" data-id="p7_r_bm25" data-difficulty="medium">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">BM25 Retrieval algorithm formulas</span>
+                    <span class="diff-badge medium">Medium</span>
+                  </label>
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="7" data-id="p7_r_hybrid" data-difficulty="medium">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">Hybrid Search (Reciprocal Rank Fusion - RRF)</span>
+                    <span class="diff-badge medium">Medium</span>
+                  </label>
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="7" data-id="p7_r_rerank" data-difficulty="medium">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">Reranking: Cross-Encoders, Cohere Rerank, BGE Reranker</span>
+                    <span class="diff-badge medium">Medium</span>
+                  </label>
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="7" data-id="p7_c_chunking" data-difficulty="medium">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">Chunking Strategies (Fixed, overlapping, sentence-split)</span>
+                    <span class="diff-badge medium">Medium</span>
+                  </label>
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="7" data-id="p7_c_semantic" data-difficulty="medium">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">Semantic Chunking based on embedding shifts</span>
+                    <span class="diff-badge medium">Medium</span>
+                  </label>
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="7" data-id="p7_c_rewriting" data-difficulty="medium">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">Query Rewriting (Expansion, Decomposition, Step-back query)</span>
+                    <span class="diff-badge medium">Medium</span>
+                  </label>
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="7" data-id="p7_c_compression" data-difficulty="medium">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">Context Compression & LLMLingua filtering</span>
+                    <span class="diff-badge medium">Medium</span>
+                  </label>
+                </div>
+              </div>
+              
+              <div class="group-column">
+                <h3>Next-Gen Architectures</h3>
+                <div class="task-list">
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="7" data-id="p7_a_multihop" data-difficulty="medium">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">Multi-Hop RAG (Sub-queries routing, sequential queries)</span>
+                    <span class="diff-badge medium">Medium</span>
+                  </label>
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="7" data-id="p7_a_graph" data-difficulty="medium">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">Graph RAG (Entities extraction, neo4j knowledge graphs)</span>
+                    <span class="diff-badge medium">Medium</span>
+                  </label>
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="7" data-id="p7_a_agentic" data-difficulty="medium">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">Agentic RAG (Self-corrective routing with loops)</span>
+                    <span class="diff-badge medium">Medium</span>
+                  </label>
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="7" data-id="p7_a_crag" data-difficulty="medium">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">Corrective RAG (CRAG) with web-search fallback</span>
+                    <span class="diff-badge medium">Medium</span>
+                  </label>
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="7" data-id="p7_a_selfrag" data-difficulty="medium">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">Self-RAG (Generating critique tokens for retrieval vs generation)</span>
+                    <span class="diff-badge medium">Medium</span>
+                  </label>
+                </div>
+                
+                <h3 class="subsection-divider">Practical Projects</h3>
+                <div class="task-list">
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="7" data-id="p7_p_pdf" data-difficulty="hard">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">Local PDF Chatbot (Offline FAISS, hybrid BM25 search, Llama local)</span>
+                    <span class="diff-badge hard">Hard</span>
+                  </label>
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="7" data-id="p7_p_enterprise" data-difficulty="hard">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">Enterprise RAG (Qdrant payload filtering, semantic chunking, evaluation)</span>
+                    <span class="diff-badge hard">Hard</span>
+                  </label>
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="7" data-id="p7_p_multiagent" data-difficulty="hard">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">Multi-Agent RAG (Sub-agents parsing text, tables, and web search)</span>
+                    <span class="diff-badge hard">Hard</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Phase 8 -->
+          <section id="phase-8" class="phase-card glass-card" data-phase-index="8">
+            <div class="phase-header">
+              <div class="phase-info">
+                <span class="phase-number">Phase 8</span>
+                <h2>LLM Systems Engineering</h2>
+                <span class="phase-duration">🕒 2 Months</span>
+              </div>
+              <div class="phase-metric">
+                <div class="metric-circle" data-percent="0">
+                  <span class="percentage-text">0%</span>
+                </div>
+              </div>
+            </div>
+            <p class="phase-desc">Optimize model serving. Quantization, KV Caches, speculative decoding, and model serving engines like vLLM.</p>
+            
+            <div class="curriculum-groups">
+              <div class="group-column">
+                <h3>Inference & Optimization</h3>
+                <div class="task-list">
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="8" data-id="p8_i_quantization" data-difficulty="medium">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">Quantization (GPTQ, AWQ, GGUF formats, weight precision)</span>
+                    <span class="diff-badge medium">Medium</span>
+                  </label>
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="8" data-id="p8_i_kvcache" data-difficulty="medium">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">KV Cache mechanism & PagedAttention memory layouts</span>
+                    <span class="diff-badge medium">Medium</span>
+                  </label>
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="8" data-id="p8_i_flash" data-difficulty="medium">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">FlashAttention (SRAM vs HBM memory tiling, speed-ups)</span>
+                    <span class="diff-badge medium">Medium</span>
+                  </label>
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="8" data-id="p8_i_speculative" data-difficulty="medium">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">Speculative Decoding (Draft models verifying tokens)</span>
+                    <span class="diff-badge medium">Medium</span>
+                  </label>
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="8" data-id="p8_f_dpo" data-difficulty="medium">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">Direct Preference Optimization (DPO) vs PPO RLHF</span>
+                    <span class="diff-badge medium">Medium</span>
+                  </label>
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="8" data-id="p8_f_orpo" data-difficulty="medium">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">ORPO (Odds Ratio Preference Optimization) pipelines</span>
+                    <span class="diff-badge medium">Medium</span>
+                  </label>
+                </div>
+              </div>
+              
+              <div class="group-column">
+                <h3>Serving & Evaluation</h3>
+                <div class="task-list">
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="8" data-id="p8_s_vllm" data-difficulty="hard">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">vLLM Engine (Continuous batching, PagedAttention)</span>
+                    <span class="diff-badge hard">Hard</span>
+                  </label>
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="8" data-id="p8_s_tgi" data-difficulty="hard">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">TGI (Text Generation Inference) architecture</span>
+                    <span class="diff-badge hard">Hard</span>
+                  </label>
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="8" data-id="p8_s_ollama" data-difficulty="hard">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">Ollama (Local orchestrator, custom Modelfiles)</span>
+                    <span class="diff-badge hard">Hard</span>
+                  </label>
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="8" data-id="p8_e_benchmarks" data-difficulty="hard">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">Standard Benchmarks (MMLU, GSM8K, HumanEval evaluation)</span>
+                    <span class="diff-badge hard">Hard</span>
+                  </label>
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="8" data-id="p8_e_human" data-difficulty="hard">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">Human Evaluation & LLM-as-a-judge setup</span>
+                    <span class="diff-badge hard">Hard</span>
+                  </label>
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="8" data-id="p8_e_ragas" data-difficulty="hard">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">RAGAS Framework (Faithfulness, Answer Relevance, Context Recall)</span>
+                    <span class="diff-badge hard">Hard</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Phase 9 -->
+          <section id="phase-9" class="phase-card glass-card" data-phase-index="9">
+            <div class="phase-header">
+              <div class="phase-info">
+                <span class="phase-number">Phase 9</span>
+                <h2>MLOps & DevOps</h2>
+                <span class="phase-duration">🕒 2 Months</span>
+                <span class="tag-focus-highlight">🔥 High Gap Priority</span>
+              </div>
+              <div class="phase-metric">
+                <div class="metric-circle" data-percent="0">
+                  <span class="percentage-text">0%</span>
+                </div>
+              </div>
+            </div>
+            <p class="phase-desc">Dockerize pipelines, orchestrate services with Kubernetes, implement monitoring telemetry, and utilize GCP Cloud services for automation.</p>
+            
+            <div class="curriculum-groups">
+              <div class="group-column">
+                <h3>Containers & Orchestration</h3>
+                <div class="task-list">
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="9" data-id="p9_c_docker" data-difficulty="medium">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">Docker (Images, multi-stage builds, cache layers)</span>
+                    <span class="diff-badge medium">Medium</span>
+                  </label>
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="9" data-id="p9_c_compose" data-difficulty="medium">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">Docker Compose (Multi-container setups, network volumes)</span>
+                    <span class="diff-badge medium">Medium</span>
+                  </label>
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="9" data-id="p9_o_k8s" data-difficulty="medium">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">Kubernetes: Pods, Deployments, Services, ConfigMaps</span>
+                    <span class="diff-badge medium">Medium</span>
+                  </label>
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="9" data-id="p9_o_ingress" data-difficulty="medium">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">K8s Ingress, Secrets, Horizontal Pod Autoscaling (HPA)</span>
+                    <span class="diff-badge medium">Medium</span>
+                  </label>
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="9" data-id="p9_ci_gh" data-difficulty="medium">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">GitHub Actions CI/CD (linting, tests runner, registry pushing)</span>
+                    <span class="diff-badge medium">Medium</span>
+                  </label>
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="9" data-id="p9_ci_gitlab" data-difficulty="medium">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">GitLab CI integration rules</span>
+                    <span class="diff-badge medium">Medium</span>
+                  </label>
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="9" data-id="p9_m_prometheus" data-difficulty="medium">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">Prometheus (Scraping metrics, custom exporters)</span>
+                    <span class="diff-badge medium">Medium</span>
+                  </label>
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="9" data-id="p9_m_grafana" data-difficulty="medium">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">Grafana Dashboards (latency histograms, CPU, error rates)</span>
+                    <span class="diff-badge medium">Medium</span>
+                  </label>
+                </div>
+              </div>
+              
+              <div class="group-column">
+                <h3>Cloud (GCP Deep-Dive)</h3>
+                <div class="task-list">
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="9" data-id="p9_g_iam" data-difficulty="hard">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">GCP IAM (Roles, service accounts, principle of least privilege)</span>
+                    <span class="diff-badge hard">Hard</span>
+                  </label>
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="9" data-id="p9_g_run" data-difficulty="hard">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">GCP Cloud Run (Serverless containers autoscaling)</span>
+                    <span class="diff-badge hard">Hard</span>
+                  </label>
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="9" data-id="p9_g_pubsub" data-difficulty="hard">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">GCP Pub/Sub (Reliable asynchronous messaging)</span>
+                    <span class="diff-badge hard">Hard</span>
+                  </label>
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="9" data-id="p9_g_bigquery" data-difficulty="hard">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">GCP BigQuery (Data warehousing, partitioning, query speeds)</span>
+                    <span class="diff-badge hard">Hard</span>
+                  </label>
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="9" data-id="p9_g_vertex" data-difficulty="hard">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">Vertex AI (Model registry, pipeline orchestrator, endpoint serve)</span>
+                    <span class="diff-badge hard">Hard</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Phase 10 -->
+          <section id="phase-10" class="phase-card glass-card" data-phase-index="10">
+            <div class="phase-header">
+              <div class="phase-info">
+                <span class="phase-number">Phase 10</span>
+                <h2>Senior-Level AI Architecture</h2>
+                <span class="phase-duration">🕒 Ongoing Mastery</span>
+              </div>
+              <div class="phase-metric">
+                <div class="metric-circle" data-percent="0">
+                  <span class="percentage-text">0%</span>
+                </div>
+              </div>
+            </div>
+            <p class="phase-desc">Establish senior expertise. Create autonomous multi-agent systems, scale complex distributed state networks, and master enterprise system design.</p>
+            
+            <div class="curriculum-groups">
+              <div class="group-column">
+                <h3>Agent Systems & Advanced Retrieval</h3>
+                <div class="task-list">
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="10" data-id="p10_a_langgraph" data-difficulty="medium">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">LangGraph (Stateful graph-based agents orchestration)</span>
+                    <span class="diff-badge medium">Medium</span>
+                  </label>
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="10" data-id="p10_a_mcp" data-difficulty="medium">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">Model Context Protocol (MCP) clients & servers design</span>
+                    <span class="diff-badge medium">Medium</span>
+                  </label>
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="10" data-id="p10_a_multiagent" data-difficulty="medium">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">Multi-Agent Systems (Supervisors, routers, hand-offs)</span>
+                    <span class="diff-badge medium">Medium</span>
+                  </label>
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="10" data-id="p10_a_tools" data-difficulty="medium">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">Tool Calling (Dynamic argument parsing, error recovery)</span>
+                    <span class="diff-badge medium">Medium</span>
+                  </label>
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="10" data-id="p10_r_graphs" data-difficulty="medium">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">Knowledge Graphs construction (entities, triplets index)</span>
+                    <span class="diff-badge medium">Medium</span>
+                  </label>
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="10" data-id="p10_r_graphrag" data-difficulty="medium">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">Microsoft GraphRAG pipelines deployment</span>
+                    <span class="diff-badge medium">Medium</span>
+                  </label>
+                </div>
+              </div>
+              
+              <div class="group-column">
+                <h3>Research & System Design</h3>
+                <div class="task-list">
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="10" data-id="p10_s_read" data-difficulty="hard">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">Read 2 AI/Distributed Systems Papers Weekly</span>
+                    <span class="diff-badge hard">Hard</span>
+                  </label>
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="10" data-id="p10_s_reproduce" data-difficulty="hard">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">Reproduce 1 Machine Learning/RAG Paper Monthly</span>
+                    <span class="diff-badge hard">Hard</span>
+                  </label>
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="10" data-id="p10_s_interviews" data-difficulty="hard">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">Practice AI System Design Interview cases</span>
+                    <span class="diff-badge hard">Hard</span>
+                  </label>
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="10" data-id="p10_s_distributed" data-difficulty="hard">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">Distributed Systems: Consensus (Raft), replication lag</span>
+                    <span class="diff-badge hard">Hard</span>
+                  </label>
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="10" data-id="p10_s_cap" data-difficulty="hard">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">CAP Theorem & PACELC tradeoffs in Vector DBs</span>
+                    <span class="diff-badge hard">Hard</span>
+                  </label>
+                  <label class="task-item">
+                    <input type="checkbox" data-phase="10" data-id="p10_s_eda" data-difficulty="hard">
+                    <span class="custom-checkbox"></span>
+                    <span class="task-text">Event-Driven Architecture configurations & event loops</span>
+                    <span class="diff-badge hard">Hard</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+          </section>
+
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Mascot Floating Emojis Container -->
+  <div id="mascot" class="mascot-container">
+    <div class="mascot-bubble" id="mascot-bubble">Summoning Tralalero...</div>
+    <div class="mascot-avatar" onclick="triggerMascotSpeak()">🚽</div>
+  </div>
+
+  <!-- Detailed Schedule Modal -->
+  <div id="schedule-modal" class="modal-overlay">
+    <div class="modal-content glass-card">
+      <button class="close-modal-btn" onclick="closeScheduleModal()">&times;</button>
+      <h2>📅 Weekly Dedication Rhythm</h2>
+      <p class="modal-desc">Stick to this weekly rhythm to achieve absolute mastery over the 18-24 month timeline.</p>
+      
+      <div class="schedule-grid">
+        <div class="schedule-day-card">
+          <h3>Monday - Friday</h3>
+          <span class="hours-badge">3 Hours / Day</span>
+          <ul>
+            <li><strong>1 Hour Theory:</strong> Dive into core equations, internals, networking specs, and papers.</li>
+            <li><strong>1 Hour Coding:</strong> Build algorithmic solutions, implement standard abstractions from scratch.</li>
+            <li><strong>1 Hour Project:</strong> Implement features in your active portfolio projects.</li>
+          </ul>
+        </div>
+        <div class="schedule-day-card">
+          <h3>Saturday</h3>
+          <span class="hours-badge">6 Hours</span>
+          <ul>
+            <li><strong>4 Hours Build Project:</strong> Uninterrupted deep-work block to write production code pipelines.</li>
+            <li><strong>1 Hour Docs:</strong> Read raw library documentation instead of high-level blogs.</li>
+            <li><strong>1 Hour Notes:</strong> Structure lessons learned inside your knowledge base.</li>
+          </ul>
+        </div>
+        <div class="schedule-day-card">
+          <h3>Sunday</h3>
+          <span class="hours-badge">4 Hours</span>
+          <ul>
+            <li><strong>2 Hours Revision:</strong> Review active study cards, verify flashcard retention.</li>
+            <li><strong>1 Hour Leetcode:</strong> Practice data structures & algorithmic complexity targets.</li>
+            <li><strong>1 Hour Paper Reading:</strong> Read a newly published AI ArXiv paper.</li>
+          </ul>
+        </div>
+      </div>
+      
+      <button onclick="closeScheduleModal()" class="close-btn-cta">Got it, lock it in!</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
